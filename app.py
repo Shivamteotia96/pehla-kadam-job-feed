@@ -3,6 +3,7 @@
 Run from the repository root with: python app.py
 """
 import json
+import os
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from wsgiref.simple_server import make_server
@@ -29,8 +30,9 @@ def application(environ, start_response):
     start_response("200 OK", [("Content-Type", "application/json; charset=utf-8"), ("Content-Length", str(len(body)))])
     return [body]
 
-
 if __name__ == "__main__":
-    print("Serving job feed at http://127.0.0.1:8000/jobs")
-    with make_server("0.0.0.0", 8000, application) as server:
+    port = int(os.environ.get("PORT", "8000"))
+    print(f"Serving job feed on port {port}")
+    with make_server("0.0.0.0", port, application) as server:
         server.serve_forever()
+
