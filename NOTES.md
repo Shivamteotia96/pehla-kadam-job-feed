@@ -1,7 +1,8 @@
-- `min_years` read the last number in experience ranges, excluding eligible freshers.
-- City aliases and duplicate keys were case-sensitive and did not normalize whitespace.
-- Updated experience parsing to use the first (minimum) number and normalize aliases case-insensitively.
-- Deduplication now compares normalized company, title, and city; tracking-only URL parameters are canonicalized for incomplete records.
-- Added `search(jobs, city=None, role_contains=None, fresher_only=True)` with newest-first sorting.
-- Added a dependency-free WSGI `GET /jobs` endpoint with `city`, `q`, and `fresher_only` query parameters.
-- Kept the supplied tests and fictional job data unchanged; no framework or extra dependency was added.
+- Fixed experience parsing to use the minimum number in ranges, so eligible freshers are included.
+- Normalized city aliases and whitespace without case sensitivity.
+- Made duplicate detection case-insensitive and removed tracking-only URL parameters for fallback URL identity.
+- Added `search(jobs, city=None, role_contains=None, fresher_only=True)` with newest-first ordering.
+- Exposed the search as a dependency-free JSON endpoint at `GET /jobs`.
+- Added a responsive, mobile-first Pehla Kadam page at `/` with city and role search, job cards and apply links.
+- The page fetches live results from the same `/jobs` API; no second service or frontend framework is needed.
+- Kept the supplied job data and tests unchanged; no runtime dependencies were added.

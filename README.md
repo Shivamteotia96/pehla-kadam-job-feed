@@ -1,23 +1,28 @@
-# job-feed-starter (practice repo for a hiring task)
+# Pehla Kadam — Fresher Job Feed
 
-A small Python job feed. `jobfeed/feed.py` cleans `data/jobs.json` (325 fictional posts) into a fresher-only feed.
-Run the tests: `pip install pytest && pytest -q`. Three tests fail today. See `ISSUE.md`.
+A mobile-first job discovery page and a small Python JSON API, built with the Python standard library.
 
-## Backend API
-
-Run the API from the repository root:
+## Run locally
 
 ```bash
 python app.py
 ```
 
-Then open `http://127.0.0.1:8000/jobs`. Filter with, for example,
-`http://127.0.0.1:8000/jobs?city=Pune&q=analyst`. The fresher-only filter is on
-by default; add `fresher_only=false` to include all experience levels.
+Open `http://127.0.0.1:8000/` for the website or `http://127.0.0.1:8000/jobs` for the JSON API.
 
-Run tests with:
+## Search API
+
+- `GET /jobs` — fresher-friendly jobs, newest first.
+- `GET /jobs?city=Pune&q=analyst` — filter by city and job title.
+- `GET /jobs?fresher_only=false` — include all experience levels.
+
+The frontend calls this same API and renders the job cards. Apply links open the job URL in a new tab.
+
+## Tests
 
 ```bash
 python -m pip install pytest
 python -m pytest -q
 ```
+
+No runtime dependencies are required.

@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
+
 from wsgiref.simple_server import make_server
 
 from jobfeed.feed import load, search
@@ -14,9 +15,31 @@ JOBS_PATH = Path(__file__).parent / "data" / "jobs.json"
 JOBS = load(JOBS_PATH)
 
 
+def _serve_file(path, content_type, start_response):
+    try:
+        body = path.read_bytes()
+    except OSError:
+        body = b"Not found"
+        start_response("404 Not Found", [("Content-Type", "text/plain; charset=utf-8"), ("Content-Length", str(len(body)))])
+        return [body]
+    start_response("200 OK", [("Content-Type", content_type), ("Content-Length", str(len(body)))])
+    return [body]
+
+
 def application(environ, start_response):
     request = urlparse(environ.get("PATH_INFO", "/"))
-    if environ.get("REQUEST_METHOD") != "GET" or request.path != "/jobs":
+    if environ.get("REQUEST_METHOD") != "GET":
+        body = json.dumps({"error": "Method not allowed"}).encode("utf-8")
+        start_response("405 Method Not Allowed", [("Content-Type", "application/json"), ("Content-Length", str(len(body)))])
+        return [body]
+
+    if request.path == "/":
+        return _serve_file(Path(__file__).parent / "index.html", "text/html; charset=utf-8", start_response)
+    if request.path == "/static/style.css":
+        return _serve_file(Path(__file__).parent / "static" / "style.css", "text/css; charset=utf-8", start_response)
+    if request.path == "/static/app.js":
+        return _serve_file(Path(__file__).parent / "static" / "app.js", "application/javascript; charset=utf-8", start_response)
+    if request.path != "/jobs":
         body = json.dumps({"error": "Not found"}).encode("utf-8")
         start_response("404 Not Found", [("Content-Type", "application/json"), ("Content-Length", str(len(body)))])
         return [body]
