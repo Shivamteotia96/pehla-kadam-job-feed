@@ -1,8 +1,9 @@
-- Fixed experience parsing to use the minimum number in ranges, so eligible freshers are included.
-- Normalized city aliases and whitespace without case sensitivity.
-- Made duplicate detection case-insensitive and removed tracking-only URL parameters for fallback URL identity.
-- Added `search(jobs, city=None, role_contains=None, fresher_only=True)` with newest-first ordering.
-- Exposed the search as a dependency-free JSON endpoint at `GET /jobs`.
-- Added a responsive, mobile-first Pehla Kadam page at `/` with city and role search, job cards and apply links.
-- The page fetches live results from the same `/jobs` API; no second service or frontend framework is needed.
-- Kept the supplied job data and tests unchanged; no runtime dependencies were added.
+- The original feed parsed the first experience number incorrectly, excluding some eligible fresher roles.
+- City normalization and duplicate detection were case-sensitive, so differently cased values could slip through.
+- Fixed experience-range parsing and normalized city names, whitespace, aliases, and duplicate identity.
+- Added `search(jobs, city=None, role_contains=None, fresher_only=True)` with case-insensitive filters and newest-first results.
+- Exposed the search through `GET /jobs`, including `city`, `q`, and `fresher_only` query parameters.
+- Added an optional mobile-first page at `/` that fetches the same API and supports role/city search.
+- Existing job data and supplied tests were kept unchanged; all 3 supplied tests pass.
+- Threw away no supplied data or tests; avoided adding a framework or runtime dependencies to keep deployment small.
+- Apply buttons open the job URL supplied in the fictional dataset; an in-site application submission workflow is not implemented.
